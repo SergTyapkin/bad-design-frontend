@@ -1,0 +1,76 @@
+:root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #351b48;
+  background: #fcf4fa;
+  font-synthesis: none;
+  -webkit-tap-highlight-color: transparent;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+button, input { font: inherit; }
+button, a { touch-action: manipulation; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #8658ab; outline-offset: 3px; }
+.page-frame { position: relative; min-height: 100svh; display: flex; flex-direction: column; isolation: isolate; overflow-x: clip; }
+.page-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 86% 76%, #e0cafa 0%, transparent 36%),
+    radial-gradient(ellipse at 6% 34%, #efdbfb 0%, transparent 34%),
+    radial-gradient(ellipse at 34% 86%, #ffe6e7 0%, transparent 52%),
+    #fcf5fa;
+  background-size: 130% 120%;
+  animation: ambient 12s ease-in-out infinite alternate;
+}
+@keyframes ambient { to { background-position: 70% 80%; } }
+main { flex: 1; }
+.masthead, .site-footer > div {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px clamp(18px, 4vw, 58px);
+}
+.masthead { position: relative; z-index: 8; }
+.brand-home { color: inherit; text-decoration: none; }
+.brand { display: inline-flex; gap: .42em; align-items: center; white-space: nowrap; font: bold clamp(21px, 3.1vw, 34px)/1 Georgia, 'Times New Roman', serif; letter-spacing: -.05em; }
+.brand svg { width: .87em; height: 1.24em; color: #f68181; }
+.brand sup { vertical-align: top; font-size: .41em; line-height: 1.2; margin-left: .13em; }
+.burger { width: 44px; height: 42px; display: grid; align-content: center; justify-items: end; gap: 5px; background: transparent; border: 0; padding: 4px; color: #3b1b50; }
+.burger span { width: 27px; height: 3px; border-radius: 2px; background: currentColor; }
+.burger[aria-expanded=true] span:first-child { transform: rotate(12deg) translateX(3px); }
+.burger[aria-expanded=true] span:last-child { transform: rotate(-17deg) translateX(-6px); }
+.crooked-menu { position: absolute; top: 100%; right: clamp(29px, 5vw, 66px); display: grid; justify-items: end; background: #f4e3fbf7; border: 1px solid white; box-shadow: 0 14px 40px #59246530; border-radius: 40% 15% 30% 10%; padding: 14px 16px; transform: rotate(7deg); }
+.crooked-menu a { font: bold italic 21px Georgia, serif; text-decoration: none; color: #4b295a; border-radius: 38px; background: #ffeff4; box-shadow: 0 4px 10px #6c3a6020; padding: 10px 24px; }
+.crooked-menu a:nth-child(1) { transform: rotate(-14deg) translateX(-22px); }
+.crooked-menu a:nth-child(2) { transform: rotate(8deg) translateX(19px); background: #ffb7ab; }
+.crooked-menu a:nth-child(3) { transform: rotate(-10deg) translateX(-9px); }
+.site-footer { background: #fff7f2bf; }
+.site-footer > div { gap: 12px; padding-block: 20px; }
+.site-footer .brand { font-size: clamp(14px, 2vw, 23px); }
+.site-footer .brand svg { color: #8d709a; }
+.site-footer nav { display: flex; justify-content: flex-end; gap: clamp(10px, 3.2vw, 40px); }
+.site-footer a { color: #796382; font-size: clamp(12px, 1.8vw, 16px); text-decoration: none; white-space: nowrap; }
+.site-footer a[aria-current] { color: #45244e; }
+.site-footer a:hover { text-decoration: underline; }
+.storage-error { text-align: center; color: #782344; }
+.fade-enter-active, .fade-leave-active { transition: opacity .14s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.cookie-notice { position: fixed; z-index: 20; bottom: 18px; right: 18px; display: flex; align-items: center; gap: 12px; max-width: min(390px, calc(100vw - 36px)); padding: 14px 18px; background: #fff8f8; border: 1px solid white; border-radius: 24px; box-shadow: 0 12px 35px #5835653a; }
+.cookie-notice p { margin: 0; font-size: 14px; }
+.cookie-picture { font-size: 35px; }
+.cookie-notice button { border: 0; border-radius: 30px; background: #f57973; color: white; padding: 8px 18px; }
+.hidden-flag { text-align: center; font-size: 12px; color: #a48caf; }
+@media (max-width: 430px) {
+  .site-footer .brand { font-size: 13px; }
+  .site-footer nav { gap: 10px; }
+  .site-footer > div { flex-wrap: wrap; justify-content: center; gap: 10px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
